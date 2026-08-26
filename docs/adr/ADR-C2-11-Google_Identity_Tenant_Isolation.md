@@ -11,6 +11,29 @@ We must strictly separate:
 2. **Workload Identity (Service Accounts):** e.g., `kairos-dev-automation@...`. Used by the Automation Engine to authenticate with external APIs. It acts purely as a technical conduit.
 3. **Tenant-Owned Identity (Resource Owner Identity):** e.g., `ccayasociados@gmail.com` or a Workspace Domain. The actual owner and authorizer of the external resources (folders, docs).
 
+Esta separación se estructura visualmente de la siguiente manera:
+
+```text
+KAIROS
+│
+├── Administrative Identity
+│   └── kairos.ownered@gmail.com
+│
+├── GCP Project
+│   └── kairos-platform-506711
+│
+├── Workload Identity
+│   └── kairos-dev-automation@...
+│
+├── Tenant A
+│   └── ccayasociados@gmail.com
+│       └── KAIROS_TEST
+│
+└── Future Tenant B
+    └── cliente-b@...
+        └── KAIROS_TEST
+```
+
 ## Decision
 We establish **Tenant Identity Isolation** as a fundamental architectural invariant.
 
