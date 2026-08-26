@@ -1,0 +1,4 @@
+ID_Servicio,Paso_Orden,Nodo_Nombre,Rol_Autorizado,SLA_Horas,Accion_Requerida
+SRV-COMPRAVENTA,1,1. Recepción,Asistente / Operador,24,Crear ficha y subir DNI
+SRV-COMPRAVENTA,2,2. Control Documental,Asistente / Gestor Junior,48,Checklist completo
+SRV-PODER,1,1. Recepción e Identificación,Asistente / Gestor Junior,24,Identidad validada

@@ -1,0 +1,61 @@
+.mobile-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  /* Support for iOS Safe Area */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  height: calc(60px + env(safe-area-inset-bottom, 0));
+  z-index: 1000;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 12px;
+  font-size: 10px;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  text-decoration: none;
+  flex: 1;
+}
+
+.action-item.active {
+  color: var(--primary-400);
+}
+
+.action-item.primary {
+  color: white;
+  background: var(--primary-500);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  flex: 0 0 56px;
+  margin-top: -24px;
+  box-shadow: 0 4px 12px rgba(59, 123, 255, 0.3);
+  border: 4px solid var(--bg-primary);
+}
+
+.action-item.primary:hover {
+  background: var(--primary-400);
+  color: white;
+}
+
+.action-item span {
+  font-weight: 500;
+}

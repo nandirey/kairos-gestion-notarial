@@ -1,0 +1,46 @@
+.workflow-graph-view {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.custom-node {
+  transition: all 0.2s ease;
+}
+
+.custom-node:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.node-handle {
+  transition: transform 0.2s ease;
+}
+
+.node-handle:hover {
+  transform: scale(1.5);
+}
+
+.dark-theme-flow .react-flow__panel {
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.dark-theme-flow .react-flow__controls-button {
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  fill: var(--text-secondary);
+}
+
+.dark-theme-flow .react-flow__controls-button:hover {
+  background: var(--bg-hover);
+  fill: var(--text-primary);
+}
+
+.dark-theme-flow .react-flow__minimap-mask {
+  fill: rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,61 @@
+{
+  "nombre": "Declaratoria de Herederos / Tracto Abreviado",
+  "descripcion": "Trámite extrajudicial/notarial de una venta por tracto abreviado luego de la declaratoria de herederos.",
+  "pasos": [
+    {
+      "id": "paso_recepcion_expediente",
+      "nombre": "Recepción de Antecedentes",
+      "descripcion": "Recepción del testimonio de la declaratoria de herederos y auto que ordena la inscripción.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_verificacion_judicial"]
+    },
+    {
+      "id": "paso_verificacion_judicial",
+      "nombre": "Análisis del Expediente",
+      "descripcion": "Control de legalidad de las constancias judiciales y pago de tasa de justicia/aportes.",
+      "tipo": "auto",
+      "configuracion": {
+        "prompt": "Verificar que el oficio/testimonio contenga transcripción de resoluciones clave."
+      },
+      "siguiente": ["paso_certificados_inhibicion"]
+    },
+    {
+      "id": "paso_certificados_inhibicion",
+      "nombre": "Certificados por Causante/Herederos",
+      "descripcion": "Solicitud de certificados de inhibición del causante y herederos vendedores.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "registro_propiedad"
+      },
+      "siguiente": ["paso_redaccion_escritura"]
+    },
+    {
+      "id": "paso_redaccion_escritura",
+      "nombre": "Redacción Venta por Tracto",
+      "descripcion": "Redacción de la escritura vinculando los antecedentes judiciales con la venta.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_firma"]
+    },
+    {
+      "id": "paso_firma",
+      "nombre": "Firma de Escritura",
+      "descripcion": "Audiencia de firma con herederos (vendedores) y compradores.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_inscripcion_tracto"]
+    },
+    {
+      "id": "paso_inscripcion_tracto",
+      "nombre": "Inscripción en Registro",
+      "descripcion": "Ingreso simultáneo de la declaratoria y la venta en el Registro de la Propiedad.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "registro_propiedad"
+      },
+      "siguiente": []
+    }
+  ]
+}
+

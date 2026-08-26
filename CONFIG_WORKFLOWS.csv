@@ -1,0 +1,4 @@
+ID_Servicio,Nombre_Servicio,Version_Actual,Activo
+SRV-COMPRAVENTA,Compraventa de Inmueble,1.0,SI
+SRV-PODER,Otorgamiento de Poder,1.0,SI
+SRV-SOCIEDAD,Constitución de Sociedad,1.0,SI

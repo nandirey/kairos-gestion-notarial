@@ -1,0 +1,44 @@
+/* styles/variables.css */
+:root {
+  /* Primarios - Elegantes */
+  --primary-50: #f0f4ff;
+  --primary-100: #e0e9ff;
+  --primary-200: #b8cfff;
+  --primary-300: #8ab3ff;
+  --primary-400: #5c97ff;
+  --primary-500: #3b7bff;
+  --primary-600: #2a5fd9;
+  --primary-700: #1e47b3;
+  --primary-800: #14308c;
+  --primary-900: #0c1f66;
+
+  /* Acentos - Dorado (Notarial) */
+  --gold-50: #fdf7f0;
+  --gold-500: #d4a13e;
+  --gold-600: #b8882e;
+
+  /* Estados */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+
+  /* Fondos (Dark Mode) */
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #141b2d;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+
+  /* Texto */
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Bordes */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(59, 123, 255, 0.3);
+
+  /* Sombras */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(59, 123, 255, 0.1);
+}

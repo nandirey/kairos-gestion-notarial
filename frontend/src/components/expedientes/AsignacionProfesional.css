@@ -1,0 +1,259 @@
+/* frontend/src/components/expedientes/AsignacionProfesional.css */
+.asignacion-card {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.asignacion-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.asignacion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asignacion-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.icon-success {
+  color: var(--success);
+}
+
+.icon-pending {
+  color: var(--warning);
+}
+
+.status-badge {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-asignado {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.status-pendiente {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+
+.asignacion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profesional-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profesional-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.profesional-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.profesional-nombre {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.profesional-email {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.profesional-rol {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.asignacion-message {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.asignacion-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+  color: var(--error);
+  font-size: 14px;
+}
+
+.asignacion-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 8px;
+  color: var(--success);
+  font-size: 14px;
+}
+
+.asignacion-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn-auto-asignar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-auto-asignar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 123, 255, 0.3);
+}
+
+.btn-auto-asignar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-select-profesional {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-select-profesional:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary-500);
+  color: var(--text-primary);
+}
+
+.btn-select-profesional:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profesionales-lista {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.profesionales-lista h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0 0 10px 0;
+}
+
+.profesionales-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.profesional-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profesional-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+.option-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.option-info {
+  flex: 1;
+}
+
+.option-nombre {
+  display: block;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.option-carga {
+  font-size: 12px;
+  color: var(--text-muted);
+}

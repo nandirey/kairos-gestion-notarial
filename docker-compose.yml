@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kairos_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: kairos_user
+      POSTGRES_PASSWORD: kairos_pass
+      POSTGRES_DB: kairos_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kairos_user -d kairos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kairos_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kairos_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql+asyncpg://kairos_user:kairos_pass@postgres:5432/kairos_db
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-in-production}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      CORS_ORIGINS: '["http://localhost:3000","http://localhost","*"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - kairos_network
+    command: >
+      sh -c "alembic upgrade head && 
+             python scripts/seed_all.py && 
+             gunicorn app.main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kairos_frontend
+    restart: always
+    environment:
+      VITE_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - kairos_network
+
+networks:
+  kairos_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

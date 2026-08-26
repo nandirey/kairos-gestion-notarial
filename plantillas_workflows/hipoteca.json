@@ -1,0 +1,75 @@
+{
+  "nombre": "Constitución de Hipoteca",
+  "descripcion": "Flujo para constitución de garantía hipotecaria sobre inmueble, incluyendo interacción con entidades bancarias.",
+  "pasos": [
+    {
+      "id": "paso_instrucciones",
+      "nombre": "Recepción de Instrucciones",
+      "descripcion": "Recepción de proforma bancaria, liquidación y título de propiedad.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_bloqueo_registral"]
+    },
+    {
+      "id": "paso_bloqueo_registral",
+      "nombre": "Bloqueo Registral (Certificados)",
+      "descripcion": "Pedido de certificado de dominio con reserva de prioridad hipotecaria.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "registro_propiedad"
+      },
+      "siguiente": ["paso_redaccion"]
+    },
+    {
+      "id": "paso_redaccion",
+      "nombre": "Redacción de la Hipoteca",
+      "descripcion": "Confección de escritura siguiendo la minuta del Banco acreedor.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_revision_banco"]
+    },
+    {
+      "id": "paso_revision_banco",
+      "nombre": "Aprobación de Borrador (Banco)",
+      "descripcion": "Envío del borrador al área legal del Banco para su visto bueno.",
+      "tipo": "decision",
+      "configuracion": {
+        "condiciones": [
+          {
+            "label": "Banco Aprueba",
+            "expresion": "{banco_aprueba} == true",
+            "siguiente": "paso_firma"
+          }
+        ]
+      },
+      "siguiente": ["paso_correccion_minuta"]
+    },
+    {
+      "id": "paso_correccion_minuta",
+      "nombre": "Corrección de Borrador",
+      "descripcion": "Ajuste del texto de la hipoteca según observaciones del Banco.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_revision_banco"]
+    },
+    {
+      "id": "paso_firma",
+      "nombre": "Firma en Banco",
+      "descripcion": "Acto de firma de mutuo e hipoteca con deudores y apoderados del Banco.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_inscripcion"]
+    },
+    {
+      "id": "paso_inscripcion",
+      "nombre": "Inscripción Hipotecaria",
+      "descripcion": "Inscripción en el Registro de la Propiedad (Toma de Razón).",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "registro_propiedad"
+      },
+      "siguiente": []
+    }
+  ]
+}
+

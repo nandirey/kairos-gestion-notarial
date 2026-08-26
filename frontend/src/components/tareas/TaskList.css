@@ -1,0 +1,115 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.task-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+}
+
+.task-check .check-pending {
+  color: var(--text-muted);
+}
+
+.task-check .check-completed {
+  color: var(--success);
+}
+
+.task-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.task-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.task-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.task-priority {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.priority-urgente {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--error);
+}
+
+.priority-alta {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+
+.priority-media {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--info);
+}
+
+.priority-baja {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.task-due {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.empty-tasks {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.empty-tasks p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin: 0;
+}
+
+.empty-tasks span {
+  color: var(--text-muted);
+  font-size: 14px;
+}

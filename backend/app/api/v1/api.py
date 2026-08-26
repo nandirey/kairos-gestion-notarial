@@ -1,0 +1,26 @@
+from fastapi import APIRouter
+from app.api.v1.routers import expedientes, workflows, auditoria, tareas, auth, usuarios, documentos, workflow_execution, clientes, dashboard, finance, profesionales, servicios_terceros, aranceles, protocolos, workflow_engine, workflow_definitions, reportes, parametros, notificaciones
+
+api_router = APIRouter()
+api_router.include_router(auth.router, prefix="/auth")
+api_router.include_router(usuarios.router, prefix="/usuarios")
+api_router.include_router(workflows.router)
+api_router.include_router(workflow_execution.router)
+api_router.include_router(workflow_engine.router, prefix="/workflows/engine", tags=["Workflow Engine"])
+api_router.include_router(expedientes.router, prefix="/expedientes", tags=["Expedientes"])
+api_router.include_router(tareas.router)
+api_router.include_router(auditoria.router)
+api_router.include_router(documentos.router)
+api_router.include_router(clientes.router, prefix="/clientes", tags=["Clientes"])
+api_router.include_router(dashboard.router)
+api_router.include_router(finance.router, prefix="/finance", tags=["Finanzas"])
+api_router.include_router(profesionales.router, prefix="/profesionales", tags=["Profesionales"])
+api_router.include_router(servicios_terceros.router, prefix="/servicios-terceros", tags=["Servicios a Terceros"])
+api_router.include_router(aranceles.router)
+api_router.include_router(protocolos.router, prefix="/protocolos", tags=["Protocolos"])
+api_router.include_router(workflow_definitions.router, prefix="/workflows/definitions", tags=["Workflow Definitions"])
+api_router.include_router(reportes.router, prefix="/reportes", tags=["Reportes"])
+api_router.include_router(parametros.router)
+api_router.include_router(notificaciones.router)
+from app.api.v1.routers import analytics
+api_router.include_router(analytics.router, prefix="/analytics", tags=["Analytics"])

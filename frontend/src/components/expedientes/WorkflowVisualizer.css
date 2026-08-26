@@ -1,0 +1,373 @@
+.workflow-visualizer {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.workflow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.workflow-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.btn-avanzar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-avanzar:hover:not(:disabled) {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.btn-avanzar:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+.workflow-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.workflow-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-connector {
+  position: relative;
+  width: 2px;
+  height: 40px;
+  background-color: var(--border-color);
+  margin-left: 19px; /* Alineado con el centro del icono */
+  transition: background-color 0.3s ease;
+}
+
+.step-connector.completado {
+  background-color: #10b981;
+}
+
+.connector-label {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.workflow-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.workflow-progress {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.status-waiting { color: #f59e0b; }
+.status-running { color: #3b82f6; }
+.status-completed { color: #10b981; }
+.status-failed { color: #ef4444; }
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  position: relative;
+}
+
+.timeline-step-wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.timeline-step.step-future {
+  opacity: 0.4;
+}
+
+.timeline-step.step-completed {
+  opacity: 0.7;
+}
+
+.timeline-step.step-current {
+  background: rgba(59, 123, 255, 0.05);
+  border: 1px solid rgba(59, 123, 255, 0.15);
+  border-radius: 12px;
+}
+
+.step-marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.step-marker .icon-completed {
+  color: #10b981;
+}
+
+.step-marker .icon-future {
+  color: #6b7280;
+}
+
+/* 🔥 Efecto NEON para el paso actual */
+.step-current .step-marker {
+  border-color: #3b82f6;
+  box-shadow: 0 0 20px rgba(59, 123, 255, 0.3);
+}
+
+.neon-pulse {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #3b82f6;
+  animation: neonPulse 2s ease-out infinite;
+}
+
+@keyframes neonPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.neon-text {
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(59, 123, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(59, 123, 255, 0.6);
+  }
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.step-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.step-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.step-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-completado, .badge-actual {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.badge-completado {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.badge-actual {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.step-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Conectores */
+.timeline-connector {
+  display: flex;
+  justify-content: flex-start;
+  padding: 4px 0;
+  padding-left: 35px; /* Alineado con el centro del step-marker (16px gap + 20px radio - 1px) */
+}
+
+.connector-line {
+  width: 2px;
+  height: 24px;
+  background: var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.connector-completed .connector-line {
+  background: #10b981;
+}
+
+/* Ramificaciones */
+.step-branches {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: rgba(245, 158, 11, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #f59e0b;
+}
+
+.branch-icon {
+  color: #f59e0b;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.branch-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.branch-item svg {
+  color: var(--text-muted);
+}
+
+.workflow-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.btn-completar-paso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-600);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-completar-paso:hover:not(:disabled) {
+  background-color: var(--primary-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-completar-paso:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.workflow-loading, .workflow-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+
+.workflow-error {
+  color: #ef4444;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f3f4f6;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

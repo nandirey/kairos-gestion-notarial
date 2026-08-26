@@ -1,0 +1,166 @@
+/* ValidacionDocumental.css */
+.validacion-documental {
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.validacion-documental.cumple {
+  border-left: 4px solid var(--success-500);
+}
+
+.validacion-documental.incompleto {
+  border-left: 4px solid var(--warning-500);
+}
+
+.validacion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.validacion-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.estado-validacion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.estado-validacion.ok {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success-500);
+}
+
+.estado-validacion.pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning-500);
+}
+
+.requisitos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.requisito-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+}
+
+.requisito-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.requisito-tipo {
+  font-weight: 500;
+}
+
+.requisito-estado {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.icon-success { color: var(--success-500); }
+.icon-error { color: var(--danger-500); }
+.icon-warning { color: var(--warning-500); }
+
+.faltantes, .pendientes {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.faltantes {
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px dashed var(--danger-500);
+}
+
+.pendientes {
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px dashed var(--warning-500);
+}
+
+.faltantes-title, .pendientes-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.faltantes ul, .pendientes ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.btn-validar-documentos {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  background: var(--primary-500);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-validar-documentos:hover {
+  background: var(--primary-600);
+}
+
+.validacion-loading, .validacion-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.validacion-error {
+  color: var(--danger-500);
+}
+
+.validacion-error button {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--danger-500);
+  color: var(--danger-500);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.validacion-error button:hover {
+  background: rgba(239, 68, 68, 0.1);
+}

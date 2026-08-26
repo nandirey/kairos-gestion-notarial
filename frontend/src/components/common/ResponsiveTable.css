@@ -1,0 +1,53 @@
+.responsive-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.responsive-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.responsive-card:active {
+  transform: scale(0.98);
+}
+
+.responsive-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.responsive-card-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.responsive-card-badge {
+  font-size: 0.8rem;
+}
+
+.responsive-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.responsive-card-label {
+  color: var(--text-muted);
+}
+
+.responsive-card-value {
+  color: var(--text-secondary);
+  font-weight: 500;
+}

@@ -1,0 +1,85 @@
+{
+  "nombre": "Compraventa de Inmueble",
+  "descripcion": "Flujo estándar para una escritura de compraventa de bien inmueble, incluyendo verificaciones registrales, impositivas y firmas.",
+  "pasos": [
+    {
+      "id": "paso_recepcion",
+      "nombre": "Recepción de Documentación",
+      "descripcion": "Recepción de títulos de propiedad, DNIs de las partes y comprobantes de estado civil.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_estudio_titulos"]
+    },
+    {
+      "id": "paso_estudio_titulos",
+      "nombre": "Estudio de Títulos",
+      "descripcion": "Análisis jurídico de los antecedentes dominiales de los últimos 20 años.",
+      "tipo": "auto",
+      "configuracion": {
+        "prompt": "Verificar cadena de transmisiones y descartar vicios formales."
+      },
+      "siguiente": ["paso_certificados"]
+    },
+    {
+      "id": "paso_certificados",
+      "nombre": "Solicitud de Certificados",
+      "descripcion": "Petición de certificados de Dominio e Inhibiciones al Registro de la Propiedad, y libre deudas de impuestos.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "registro_propiedad"
+      },
+      "siguiente": ["paso_decision_certificados"]
+    },
+    {
+      "id": "paso_decision_certificados",
+      "nombre": "Evaluación de Certificados",
+      "descripcion": "¿Los certificados vinieron limpios (sin embargos/inhibiciones)?",
+      "tipo": "decision",
+      "configuracion": {
+        "condiciones": [
+          {
+            "label": "Certificados Limpios",
+            "expresion": "{estado_certificados} == 'limpios'",
+            "siguiente": "paso_redaccion"
+          }
+        ]
+      },
+      "siguiente": ["paso_subsanacion"]
+    },
+    {
+      "id": "paso_subsanacion",
+      "nombre": "Subsanación de Gravámenes",
+      "descripcion": "Levantamiento de embargos o inhibiciones detectados.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_certificados"]
+    },
+    {
+      "id": "paso_redaccion",
+      "nombre": "Redacción de la Escritura",
+      "descripcion": "Confección del borrador de la escritura de compraventa.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_firma"]
+    },
+    {
+      "id": "paso_firma",
+      "nombre": "Firma de las Partes",
+      "descripcion": "Audiencia de lectura, otorgamiento y firma por compradores y vendedores ante el Escribano.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_inscripcion"]
+    },
+    {
+      "id": "paso_inscripcion",
+      "nombre": "Inscripción Registral",
+      "descripcion": "Ingreso del testimonio al Registro de la Propiedad Inmueble.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "registro_propiedad"
+      },
+      "siguiente": []
+    }
+  ]
+}
+

@@ -1,0 +1,75 @@
+{
+  "nombre": "Otorgamiento de Poder General / Especial",
+  "descripcion": "Flujo para la redacción y otorgamiento de un poder notarial.",
+  "pasos": [
+    {
+      "id": "paso_recepcion_datos",
+      "nombre": "Identificación y Alcance",
+      "descripcion": "Identificación de poderdantes, apoderados y definición de las facultades a otorgar.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_redaccion_poder"]
+    },
+    {
+      "id": "paso_redaccion_poder",
+      "nombre": "Redacción del Poder",
+      "descripcion": "Confección del instrumento público detallando las facultades conferidas.",
+      "tipo": "auto",
+      "configuracion": {
+        "prompt": "Generar texto estándar de poder según las facultades solicitadas y verificar legalidad."
+      },
+      "siguiente": ["paso_lectura_firma"]
+    },
+    {
+      "id": "paso_lectura_firma",
+      "nombre": "Lectura y Firma",
+      "descripcion": "Audiencia para lectura, conformidad y firma del o los poderdantes.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_expedicion_testimonio"]
+    },
+    {
+      "id": "paso_expedicion_testimonio",
+      "nombre": "Expedición de Testimonio",
+      "descripcion": "Emisión del primer testimonio o copia certificada para entregar al cliente.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_legalizacion"]
+    },
+    {
+      "id": "paso_legalizacion",
+      "nombre": "Legalización / Apostilla",
+      "descripcion": "¿El poder se utilizará en otra jurisdicción o país?",
+      "tipo": "decision",
+      "configuracion": {
+        "condiciones": [
+          {
+            "label": "Uso Internacional",
+            "expresion": "{uso_internacional} == true",
+            "siguiente": "paso_tramite_colegio"
+          }
+        ]
+      },
+      "siguiente": ["paso_archivo"]
+    },
+    {
+      "id": "paso_tramite_colegio",
+      "nombre": "Trámite en Colegio de Escribanos",
+      "descripcion": "Legalización de firma del escribano y/o Apostilla de La Haya.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "colegio_escribanos"
+      },
+      "siguiente": ["paso_archivo"]
+    },
+    {
+      "id": "paso_archivo",
+      "nombre": "Archivo de Protocolo",
+      "descripcion": "Cierre del trámite y guarda en el protocolo.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": []
+    }
+  ]
+}
+

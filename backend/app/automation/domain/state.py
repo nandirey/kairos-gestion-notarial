@@ -1,0 +1,20 @@
+from enum import Enum
+
+class ExecutionState(str, Enum):
+    PENDING = "PENDING"
+    CANCELLED = "CANCELLED"
+    
+    VALIDATING = "VALIDATING"
+    AUTHORIZED = "AUTHORIZED"
+    
+    EXECUTING = "EXECUTING"
+    
+    SUCCEEDED = "SUCCEEDED"
+    
+    RETRY_WAIT = "RETRY_WAIT"
+    EXPIRED = "EXPIRED"
+    
+    FAILED = "FAILED"
+    
+    COMPENSATING = "COMPENSATING"
+    COMPENSATED = "COMPENSATED"

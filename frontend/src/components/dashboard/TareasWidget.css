@@ -1,0 +1,139 @@
+.tareas-widget {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 250px;
+}
+
+.tareas-widget.empty {
+  justify-content: center;
+  align-items: center;
+}
+
+.tareas-widget-loading {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  color: var(--text-secondary);
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widget-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn-ver-todas {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: transparent;
+  border: none;
+  color: var(--primary-400);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-ver-todas:hover {
+  color: var(--primary-300);
+  text-decoration: underline;
+}
+
+.widget-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.widget-tarea-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.widget-tarea-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-color);
+  transform: translateX(2px);
+}
+
+.tarea-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow: hidden;
+}
+
+.tarea-titulo {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarea-expediente {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.tarea-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-urgente {
+  color: #ef4444;
+}
+
+.tarea-fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-content p {
+  margin: 0.75rem 0 0.25rem 0;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.empty-content span {
+  font-size: 0.85rem;
+}

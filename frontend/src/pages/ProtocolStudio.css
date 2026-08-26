@@ -1,0 +1,213 @@
+.protocol-studio {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--color-background);
+}
+
+.protocol-studio-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--color-text-muted);
+}
+
+.studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.btn-back:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.workflow-name-input {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  min-width: 300px;
+}
+
+.workflow-name-input:hover {
+  border-color: var(--color-border);
+}
+
+.workflow-name-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: var(--color-background);
+}
+
+.studio-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-primary, .btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-primary-light);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  position: relative;
+  z-index: 9;
+}
+
+.message.error {
+  background-color: var(--color-danger-light, #fee2e2);
+  color: var(--color-danger, #ef4444);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.message.success {
+  background-color: var(--color-success-light, #dcfce7);
+  color: var(--color-success, #16a34a);
+  border-bottom: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+.message button {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.message button:hover {
+  opacity: 1;
+}
+
+.studio-body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(300px, 1fr) 400px;
+  height: 100%;
+  gap: 1px;
+  background-color: var(--color-border);
+}
+
+.glass-effect {
+  background-color: var(--color-surface);
+  backdrop-filter: blur(10px);
+  overflow-y: auto;
+  height: 100%;
+}
+
+.list-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.list-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.add-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-add-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: var(--color-background);
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1.2rem;
+}
+
+.btn-add-step:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  border-style: solid;
+}
+
+/* responsive */
+@media (max-width: 1200px) {
+  .studio-grid {
+    grid-template-columns: 250px minmax(250px, 1fr) 300px;
+  }
+}

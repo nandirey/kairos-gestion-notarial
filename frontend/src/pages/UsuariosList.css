@@ -1,0 +1,206 @@
+/* frontend/src/pages/UsuariosList.css */
+.usuarios-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.filters-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0 12px;
+  flex: 1;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  padding: 10px;
+  width: 100%;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.search-box svg {
+  color: var(--text-tertiary);
+}
+
+.filter-select {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.filter-select select {
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.filter-select svg {
+  color: var(--text-tertiary);
+}
+
+.table-container {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.usuarios-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.usuarios-table th {
+  text-align: left;
+  padding: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.usuarios-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.usuario-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.rol-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.rol-administrador { background-color: #ffebee; color: #c62828; }
+.rol-gerente { background-color: #e8eaf6; color: #283593; }
+.rol-notario { background-color: #e0f2f1; color: #00695c; }
+.rol-asistente { background-color: #fff3e0; color: #ef6c00; }
+.rol-auditor { background-color: #f3e5f5; color: #6a1b9a; }
+.rol-cliente_externo { background-color: #eceff1; color: #37474f; }
+.rol-empleado { background-color: #e3f2fd; color: #1565c0; }
+
+.estado-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.estado-badge.activo { color: var(--success-color); }
+.estado-badge.inactivo { color: var(--danger-color); }
+
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-action:hover {
+  background-color: var(--bg-subtle);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-action.danger:hover {
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+  background-color: #fee2e2;
+}
+
+.btn-action.success:hover {
+  color: var(--success-color);
+  border-color: var(--success-color);
+  background-color: #dcfce7;
+}
+
+.access-denied {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: var(--danger-color);
+  text-align: center;
+}
+
+.access-denied h2 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.access-denied p {
+  color: var(--text-secondary);
+}

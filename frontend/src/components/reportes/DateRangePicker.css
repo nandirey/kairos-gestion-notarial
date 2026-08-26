@@ -1,0 +1,19 @@
+.date-range-picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-input {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.date-separator {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}

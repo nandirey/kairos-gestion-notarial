@@ -1,0 +1,77 @@
+{
+  "nombre": "Constitución de Sociedad (S.R.L.)",
+  "descripcion": "Flujo para la creación de una Sociedad de Responsabilidad Limitada, desde el acta constitutiva hasta la inscripción en IGJ/DPPJ.",
+  "pasos": [
+    {
+      "id": "paso_datos",
+      "nombre": "Recopilación de Datos",
+      "descripcion": "Obtención de datos de los socios, objeto social, capital, sede y administración.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_reserva_nombre"]
+    },
+    {
+      "id": "paso_reserva_nombre",
+      "nombre": "Reserva de Denominación",
+      "descripcion": "Verificación de homonimia y reserva del nombre social en el organismo de control.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "igj_api"
+      },
+      "siguiente": ["paso_redaccion_estatuto"]
+    },
+    {
+      "id": "paso_redaccion_estatuto",
+      "nombre": "Redacción del Estatuto",
+      "descripcion": "Confección del instrumento público constitutivo (estatuto social).",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_firma_socios"]
+    },
+    {
+      "id": "paso_firma_socios",
+      "nombre": "Firma del Instrumento",
+      "descripcion": "Firma del estatuto por parte de los socios constituyentes.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_publicacion_edicto"]
+    },
+    {
+      "id": "paso_publicacion_edicto",
+      "nombre": "Publicación de Edictos",
+      "descripcion": "Publicación del aviso de constitución en el Boletín Oficial.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "boletin_oficial"
+      },
+      "siguiente": ["paso_deposito_garantia"]
+    },
+    {
+      "id": "paso_deposito_garantia",
+      "nombre": "Integración de Capital",
+      "descripcion": "Acreditación del depósito del 25% del capital social en el Banco Nación/Provincia.",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_dictamen_precalificacion"]
+    },
+    {
+      "id": "paso_dictamen_precalificacion",
+      "nombre": "Dictamen Profesional",
+      "descripcion": "Redacción del dictamen de precalificación profesional (Notarial/Contable).",
+      "tipo": "human",
+      "configuracion": {},
+      "siguiente": ["paso_presentacion_igj"]
+    },
+    {
+      "id": "paso_presentacion_igj",
+      "nombre": "Presentación e Inscripción",
+      "descripcion": "Presentación del trámite ante IGJ/DPPJ para su registración definitiva.",
+      "tipo": "auto",
+      "configuracion": {
+        "system": "igj_api"
+      },
+      "siguiente": []
+    }
+  ]
+}
+
